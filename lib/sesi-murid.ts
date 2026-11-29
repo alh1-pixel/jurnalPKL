@@ -88,7 +88,7 @@ export async function buatSesiMurid(murid: { siswaId: number; nama: string }) {
 
   const nama = murid.nama.trim();
 
-  if (!nama || nama.length > 40) {
+  if (nama.length < 3 || nama.length > 40) {
     throw new Error("Nama murid tidak valid.");
   }
 
@@ -155,7 +155,8 @@ export async function ambilSesiMurid(): Promise<{
   if (
     !Number.isSafeInteger(sesi.siswaId) ||
     typeof sesi.nama !== "string" ||
-    !sesi.nama ||
+    sesi.nama.trim().length < 3 ||
+    sesi.nama.trim().length > 40 ||
     typeof sesi.exp !== "number" ||
     sesi.exp <= Math.floor(Date.now() / 1000)
   ) {

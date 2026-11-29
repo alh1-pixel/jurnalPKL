@@ -21,10 +21,14 @@ export async function tambahSiswa(formData: FormData) {
   const kode = ambilTeks(formData, "kode").toUpperCase();
 
   if (
-    !nama ||
+    nama.length < 3 ||
+    nama.length > 40 ||
     !kelas ||
+    kelas.length > 50 ||
     !tempatPkl ||
+    tempatPkl.length > 150 ||
     !pembimbing ||
+    pembimbing.length > 100 ||
     !/^[A-Z0-9-]{6,12}$/.test(kode)
   ) {
     redirect("/admin/siswa?hasil=data-tidak-valid");
@@ -64,8 +68,8 @@ export async function ubahSiswa(formData: FormData) {
   if (
     !Number.isSafeInteger(siswaId) ||
     siswaId <= 0 ||
-    !nama ||
-    nama.length > 100 ||
+    nama.length < 3 ||
+    nama.length > 40 ||
     !kelas ||
     kelas.length > 50 ||
     !tempatPkl ||

@@ -1,151 +1,119 @@
-# Jurnal PKL
+# JurnalKu — Jurnal PKL
 
-Website untuk membantu siswa mencatat kegiatan Praktik Kerja Lapangan (PKL), melihat status jurnal, dan membantu admin melakukan peninjauan.
+Website untuk membantu siswa mencatat kegiatan Praktik Kerja Lapangan (PKL), melihat status jurnal, dan membantu admin meninjau jurnal siswa.
 
-## Informasi proyek
+## 1. Nama aplikasi dan alamat
 
-- **Nama aplikasi:** JurnalKu
-- **Repository:** [masukkan tautan repository GitHub]
-- **Website:** [masukkan tautan deployment, atau tulis Belum dideploy]
-- **Pembuat:** [nama dan kelas]
+- **Nama aplikasi:** JurnalKu — Jurnal PKL
+- **Alamat Vercel:** https://jurnal-pkl-blond.vercel.app/
 
-## Teknologi
-
-- Next.js
-- TypeScript
-- Tailwind CSS
-- Supabase
-
-## Fitur dan halaman
-
-| Rute                | Fungsi                                              |
-| ------------------- | --------------------------------------------------- |
-| `/`                 | Beranda dan tautan ke halaman masuk                 |
-| `/masuk`            | Masuk sebagai siswa menggunakan kode siswa          |
-| `/jurnal`           | Melihat jurnal, ringkasan durasi/status, dan keluar |
-| `/jurnal/baru`      | Membuat jurnal baru                                 |
-| `/jurnal/[id]/ubah` | Mengubah jurnal yang belum disetujui                |
-| `/login`            | Masuk sebagai admin                                 |
-| `/admin`            | Ringkasan data dan peninjauan jurnal                |
-| `/admin/siswa`      | Menambah, mengubah, dan menghapus data siswa        |
-
-## Persiapan
+## 2. Menjalankan aplikasi di laptop
 
 ### Persyaratan
 
 - Node.js dan npm
 - Proyek Supabase yang sudah dikonfigurasi
 
-### Instalasi dependensi
+### Instalasi dan konfigurasi
+
+Jalankan perintah berikut dari folder proyek:
 
 ```bash
 npm install
 ```
 
-### Environment variables
+Variabel yang digunakan:
 
-Buat file `.env.local` di folder utama proyek:
+- `SUPABASE_URL`: URL proyek Supabase.
+- `SUPABASE_SECRET_KEY`: secret key Supabase yang hanya dipakai di server.
+- `SESSION_SECRET`: kunci untuk menandatangani sesi siswa dan admin.
+- `ADMIN_PASSWORD`: kata sandi untuk login admin.
 
-```env
-SUPABASE_URL=
-SUPABASE_SECRET_KEY=
-SESSION_SECRET=
-ADMIN_PASSWORD=
-```
-
-Isi nilainya secara lokal sesuai konfigurasi. Jangan mencantumkan nilai rahasia di README atau commit `.env.local` ke repository.
-
-### Menjalankan aplikasi
+### Menjalankan server pengembangan
 
 ```bash
 npm run dev
 ```
 
-Buka `http://localhost:3000`.
+Buka http://localhost:3000 di browser.
 
 ### Pemeriksaan kode
 
 ```bash
 npm run lint
-npx tsc --noEmit
 npm run build
 ```
 
-Catat hasil yang benar-benar diperoleh. Jangan menuliskan pemeriksaan berhasil jika belum dijalankan.
+Jalankan pemeriksaan tersebut sebelum deployment dan catat hasil aktualnya.
 
-## Struktur database
+## 3. Daftar halaman dan fungsinya
 
-Aplikasi menggunakan tabel berikut:
+| Halaman             | Fungsi                                                                                              |
+| ------------------- | --------------------------------------------------------------------------------------------------- |
+| `/`                 | Beranda dan tautan ke halaman masuk siswa.                                                          |
+| `/masuk`            | Login siswa dengan kode yang terdaftar.                                                             |
+| `/jurnal`           | Melihat jurnal milik siswa yang sedang login, ringkasan durasi/status, dan tombol keluar.           |
+| `/jurnal/baru`      | Membuat jurnal PKL baru.                                                                            |
+| `/jurnal/[id]/ubah` | Mengubah jurnal milik siswa yang belum disetujui.                                                   |
+| `/login`            | Login admin dengan kata sandi admin.                                                                |
+| `/admin`            | Dashboard admin, rekap siswa, daftar jurnal, serta persetujuan atau permintaan revisi.              |
+| `/admin/siswa`      | Menambah, mengubah, dan menghapus data siswa. Siswa yang sudah memiliki jurnal tidak dapat dihapus. |
 
-### `siswa`
+## 4. Aturan bisnis dan lapisan penerapannya
 
-Kolom yang digunakan aplikasi: `id`, `nama`, `kelas`, `tempat_pkl`, `pembimbing`, dan `kode`.
+### Validasi di server aplikasi
 
-### `jurnal`
+Aturan berikut diperiksa pada Server Actions sebelum data diproses:
 
-Kolom yang digunakan aplikasi: `id`, `siswa_id`, `tanggal`, `kegiatan`, `kompetensi`, `durasi_jam`, `status`, `catatan`, dan `dibuat`.
+- Tanggal jurnal harus hari ini atau maksimal 7 hari sebelumnya, menggunakan zona waktu Jakarta.
+- Nama siswa harus berisi 3–40 karakter.
+- Data kelas maksimal 50 karakter, tempat PKL maksimal 150 karakter, dan pembimbing maksimal 100 karakter.
+- Kegiatan harus berisi 30–500 karakter.
+- Kompetensi harus berisi 3–60 karakter.
+- Durasi harus bilangan bulat 1–10 jam.
+- Satu siswa hanya boleh mengirim satu jurnal per tanggal; aplikasi menangani error duplikasi dari database.
+- Admin hanya dapat meninjau jurnal berstatus `diajukan`.
+- Permintaan revisi harus memiliki catatan minimal 5 karakter.
+- Siswa hanya dapat melihat dan mengubah jurnal yang terkait dengan ID dari sesi miliknya.
+- Jurnal yang sudah disetujui tidak dapat diubah.
+- Siswa yang memiliki jurnal tidak dapat dihapus.
+- Halaman dan aksi admin memeriksa sesi admin di server.
 
-`jurnal.siswa_id` mengacu pada `siswa.id`. Sesuaikan dokumentasi ini dengan skema aktual di Supabase.
+Validasi HTML di browser membantu pengguna mengisi form, tetapi validasi server tetap menjadi pemeriksaan utama.
 
-Pastikan database memiliki constraint yang diperlukan, termasuk kode siswa unik dan satu jurnal per siswa untuk tanggal yang sama.
+## 5. Keamanan, key, dan RLS
 
-## Aturan bisnis dan validasi
+### Key dan kredensial yang digunakan
 
-- Tanggal jurnal adalah hari ini atau maksimal 7 hari sebelumnya.
-- Kegiatan berisi 30–500 karakter.
-- Kompetensi berisi 3–60 karakter.
-- Durasi berupa bilangan bulat 1–10 jam.
-- Satu siswa hanya boleh memiliki satu jurnal pada tanggal yang sama.
-- Status jurnal adalah `diajukan`, `disetujui`, atau `revisi`.
-- Catatan revisi admin minimal 5 karakter.
-- Siswa hanya dapat mengubah jurnal yang belum disetujui.
-- Siswa hanya boleh mengakses jurnal miliknya sendiri.
+- `SUPABASE_URL`: alamat proyek Supabase.
+- `SUPABASE_SECRET_KEY`: kredensial berhak tinggi untuk operasi database dari server.
+- `SESSION_SECRET`: rahasia HMAC untuk validasi cookie sesi siswa dan admin.
+- `ADMIN_PASSWORD`: kata sandi admin.
 
-Validasi dilakukan di server. Validasi pada elemen formulir di browser hanya membantu pengguna; bukan pengganti validasi server.
+### Pemeriksaan akses aplikasi
 
-## Akses dan keamanan
+- Cookie sesi ditandatangani menggunakan HMAC dan ditetapkan sebagai `httpOnly`, `sameSite: "lax"`, serta `secure` pada production.
+- Server Actions admin memanggil pemeriksaan sesi admin.
+- Operasi jurnal memakai ID siswa dari sesi server dan membatasi query berdasarkan kepemilikan jurnal.
+- Route yang membutuhkan sesi mengarahkan pengguna yang belum login ke halaman masuk.
 
-- Halaman dan Server Actions admin memeriksa sesi admin.
-- Identitas siswa diambil dari sesi, bukan dipercaya dari input pengguna.
-- Kunci Supabase dan password admin disimpan sebagai environment variables.
-- `SUPABASE_SECRET_KEY` hanya digunakan di server dan memiliki hak akses tinggi. Jangan mengekspos atau membagikan nilainya.
-- Karena secret key Supabase dapat melewati RLS, operasi data harus tetap dibatasi melalui pemeriksaan sesi dan kepemilikan di server.
+### Row Level Security (RLS)
 
-## Data contoh dan pengujian
+Aplikasi menggunakan `SUPABASE_SECRET_KEY` dari server. Key berhak tinggi ini dapat melewati kebijakan RLS Supabase. Karena itu, RLS **tidak boleh dianggap sebagai lapisan yang membatasi query yang dilakukan klien server ini**. Otorisasi untuk request aplikasi dilakukan melalui pemeriksaan sesi dan kepemilikan di server.
 
-- Jumlah data siswa contoh: [isi jumlah; tugas meminta minimal 5 jika itu ketentuan pada lembar tugas]
-- Jumlah jurnal contoh: [isi jumlah; tugas meminta minimal 12 jika itu ketentuan pada lembar tugas]
-- Gunakan data fiktif, bukan data pribadi nyata.
+## 6. Masalah yang ditemukan dan perbaikannya
 
-Skenario yang diuji:
+- **Gejala:** penambahan atau perubahan data siswa menghasilkan `permission denied for table siswa`.
+- **Penyebab:** role database yang digunakan aplikasi belum memiliki izin yang diperlukan untuk operasi pada tabel `siswa`.
+- **Perbaikan:** berikan izin yang dibutuhkan kepada `service_role` di Supabase SQL Editor dan pastikan `SUPABASE_SECRET_KEY` yang digunakan aplikasi adalah key server yang sesuai. Contoh izin untuk operasi siswa:
 
-- [ ] Login siswa dengan kode benar dan salah
-- [ ] Siswa hanya melihat jurnal miliknya
-- [ ] Pembuatan jurnal dengan data valid
-- [ ] Penolakan tanggal, durasi, atau panjang teks yang tidak valid
-- [ ] Penolakan jurnal ganda pada tanggal yang sama
-- [ ] Admin menyetujui jurnal dan meminta revisi
-- [ ] Catatan revisi terlihat oleh siswa
-- [ ] Admin menambah, mengubah, dan menghapus siswa
-- [ ] Siswa yang memiliki jurnal tidak dapat dihapus
-- [ ] Logout dan akses langsung ke halaman yang dilindungi
+  ```sql
+  grant usage on schema public to service_role;
+  grant select, insert, update, delete on table public.siswa to service_role;
+  ```
 
-Hasil pemeriksaan:
+  Sesuaikan grant dengan operasi yang memang dipakai dan aturan keamanan proyek. Jangan memberikan atau menggunakan key tersebut di sisi client.
 
-- `npm run lint`: [belum dijalankan / hasil]
-- `npx tsc --noEmit`: [belum dijalankan / hasil]
-- `npm run build`: [belum dijalankan / hasil]
+## 7. Bagian yang belum selesai
 
-## Kendala dan pekerjaan tersisa
-
-- Kendala yang ditemukan: [tulis kendala nyata dan cara mengatasinya]
-- Pekerjaan tersisa: [tulis yang belum selesai, atau Tidak ada jika memang selesai]
-
-## Rencana dan progres
-
-| Tahap                       | Status   |
-| --------------------------- | -------- |
-| Halaman dan alur siswa      | [status] |
-| Panel dan pengelolaan admin | [status] |
-| Pengujian                   | [status] |
-| Deployment                  | [status] |
+-

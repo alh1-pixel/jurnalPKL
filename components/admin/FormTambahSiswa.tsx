@@ -13,7 +13,8 @@ export default function FormTambahSiswa() {
           <input
             className="w-full rounded border px-3 py-2"
             id="nama"
-            maxLength={100}
+            maxLength={40}
+            minLength={3}
             name="nama"
             required
           />

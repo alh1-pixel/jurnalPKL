@@ -163,7 +163,8 @@ function DialogEditSiswa({
               className="w-full rounded border px-3 py-2"
               defaultValue={murid.nama}
               id={`nama-edit-${murid.id}`}
-              maxLength={100}
+              maxLength={40}
+              minLength={3}
               name="nama"
               required
             />
