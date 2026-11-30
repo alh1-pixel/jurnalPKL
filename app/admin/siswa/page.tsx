@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Suspense } from "react";
 
 import DaftarSiswa from "@/components/admin/DaftarSiswa";
 import FormTambahSiswa from "@/components/admin/FormTambahSiswa";
@@ -24,11 +23,7 @@ const pesanHasil: Record<string, string> = {
 };
 
 export default function HalamanSiswaAdmin(props: Props) {
-  return (
-    <Suspense fallback={<p className="py-10">Memuat daftar siswa...</p>}>
-      <KontenSiswa searchParams={props.searchParams} />
-    </Suspense>
-  );
+  return <KontenSiswa searchParams={props.searchParams} />;
 }
 
 async function KontenSiswa({ searchParams }: Props) {

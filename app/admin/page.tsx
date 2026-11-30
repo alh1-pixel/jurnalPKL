@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Suspense } from "react";
 
 import DaftarJurnalAdmin from "@/components/admin/DaftarJurnalAdmin";
 import RekapSiswa from "@/components/admin/RekapSiswa";
@@ -9,11 +8,7 @@ import { pastikanAdmin } from "@/lib/sesi-admin";
 import { keluarAdmin } from "./actions";
 
 export default function HalamanAdmin() {
-  return (
-    <Suspense fallback={<p className="py-10">Memuat panel admin...</p>}>
-      <KontenAdmin />
-    </Suspense>
-  );
+  return <KontenAdmin />;
 }
 
 async function KontenAdmin() {
