@@ -27,7 +27,7 @@ Variabel yang digunakan:
 - `SUPABASE_URL`: URL proyek Supabase.
 - `SUPABASE_SECRET_KEY`: secret key Supabase yang hanya dipakai di server.
 - `SESSION_SECRET`: kunci untuk menandatangani sesi siswa dan admin.
-- `ADMIN_PASSWORD`: kata sandi untuk login admin.
+- `ADMIN_PASSWORD`: jURn4|4k/
 
 ### Menjalankan server pengembangan
 
@@ -43,8 +43,6 @@ Buka http://localhost:3000 di browser.
 npm run lint
 npm run build
 ```
-
-Jalankan pemeriksaan tersebut sebelum deployment dan catat hasil aktualnya.
 
 ## 3. Daftar halaman dan fungsinya
 
@@ -88,7 +86,7 @@ Validasi HTML di browser membantu pengguna mengisi form, tetapi validasi server 
 - `SUPABASE_URL`: alamat proyek Supabase.
 - `SUPABASE_SECRET_KEY`: kredensial berhak tinggi untuk operasi database dari server.
 - `SESSION_SECRET`: rahasia HMAC untuk validasi cookie sesi siswa dan admin.
-- `ADMIN_PASSWORD`: kata sandi admin.
+- `ADMIN_PASSWORD`: Pk1D3j
 
 ### Pemeriksaan akses aplikasi
 
@@ -119,11 +117,12 @@ Aplikasi menggunakan `SUPABASE_SECRET_KEY` dari server. Key berhak tinggi ini da
 -
 
 ## 8. Kode untuk masuk halaman jurnal murid
-  1. PKL-A1N1
-  2. PKL-A2N2
-  3. PKL-A3N3
-  4. DEMO001
-  5. DEMO002
-  6. DEMO003
-  7. DEMO004
-  8. DEMO005
+
+1. PKL-A1N1
+2. PKL-A2N2
+3. PKL-A3N3
+4. DEMO001
+5. DEMO002
+6. DEMO003
+7. DEMO004
+8. DEMO005
