@@ -117,3 +117,13 @@ Aplikasi menggunakan `SUPABASE_SECRET_KEY` dari server. Key berhak tinggi ini da
 ## 7. Bagian yang belum selesai
 
 -
+
+## 8. Kode untuk masuk halaman jurnal murid
+  1. PKL-A1N1
+  2. PKL-A2N2
+  3. PKL-A3N3
+  4. DEMO001
+  5. DEMO002
+  6. DEMO003
+  7. DEMO004
+  8. DEMO005
