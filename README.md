@@ -110,11 +110,9 @@ Aplikasi menggunakan `SUPABASE_SECRET_KEY` dari server. Key berhak tinggi ini da
   grant select, insert, update, delete on table public.siswa to service_role;
   ```
 
-  Sesuaikan grant dengan operasi yang memang dipakai dan aturan keamanan proyek. Jangan memberikan atau menggunakan key tersebut di sisi client.
-
 ## 7. Bagian yang belum selesai
 
--
+- Belum ada pembatasan jumlah percobaan login pada halaman jurnal dan admin.
 
 ## 8. Kode untuk masuk halaman jurnal murid
 
